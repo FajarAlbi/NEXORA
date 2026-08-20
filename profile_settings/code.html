@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NEXORA - Profile &amp; Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#002113",
+                        "outline": "#908fa0",
+                        "tertiary-container": "#ff5451",
+                        "primary": "#c0c1ff",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "on-secondary": "#003824",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "surface-container-low": "#131b2e",
+                        "on-surface": "#dae2fd",
+                        "on-tertiary": "#68000a",
+                        "surface-container-high": "#222a3d",
+                        "surface-variant": "#2d3449",
+                        "on-tertiary-container": "#5c0008",
+                        "secondary-container": "#00a572",
+                        "primary-fixed": "#e1e0ff",
+                        "tertiary": "#ffb3ad",
+                        "surface-container": "#171f33",
+                        "surface-container-highest": "#2d3449",
+                        "primary-container": "#8083ff",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#4edea3",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed": "#410004",
+                        "on-primary-fixed": "#07006c",
+                        "on-secondary-container": "#00311f",
+                        "on-background": "#dae2fd",
+                        "surface-dim": "#0b1326",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "inverse-on-surface": "#283044",
+                        "outline-variant": "#464554",
+                        "surface-container-lowest": "#060e20",
+                        "tertiary-fixed": "#ffdad7",
+                        "on-secondary-fixed-variant": "#005236",
+                        "inverse-surface": "#dae2fd",
+                        "surface": "#0b1326",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-primary": "#1000a9",
+                        "on-error": "#690005",
+                        "surface-tint": "#c0c1ff",
+                        "surface-bright": "#31394d",
+                        "background": "#0b1326",
+                        "secondary": "#4edea3",
+                        "inverse-primary": "#494bd6",
+                        "on-primary-container": "#0d0096",
+                        "on-surface-variant": "#c7c4d7",
+                        "error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "stack-sm": "8px",
+                        "container-padding": "24px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-caps": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "data-tabular": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "data-tabular": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #020617; /* Base Layer */
+            color: #dae2fd;
+        }
+        .glass-card {
+            background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
+            border: 1px solid #334155;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .glowing-input:focus-within {
+            border-color: #c0c1ff;
+            box-shadow: 0 0 0 1px #c0c1ff;
+        }
+        
+        /* Toggle Switch CSS */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #4edea3;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #4edea3;
+        }
+        .toggle-checkbox:checked + .toggle-label:after {
+            transform: translateX(100%);
+            border-color: white;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col pt-16 pb-20 md:pb-0">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-padding h-16 bg-surface/60 dark:bg-surface/60 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm hidden md:flex">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A macro photography shot of a sleek, abstract metallic orb glowing with subtle neon purple and blue lights, set against a completely dark background. The lighting highlights the smooth, reflective surface of the sphere, creating a sense of premium, high-tech identity suitable for a luxury digital avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4VNMWR5S4Oo_fAQfHNCGa0pXYzy0hIMv1cRUX8ICHPTJhCzxmuBnSq1QU9W1EM21x5ommDb3AXUriPvOroa4mtLT9MDkCsJsLRccgPIqvRZA73D4htldf_0VctpCGokmyxhEhLItq1qKVWV2YYHm-Ev4y236-1yEgcKIrbLqcMCI_XDg9_vGLGDYGIVo4TtJiR6jFbdR8l_eJbEdbD72BTtIga2QZ0hH6k1YfA9R4ysRtfy3ne1G5"/>
+</div>
+<span class="font-display-lg text-display-lg tracking-tighter text-primary dark:text-primary">NEXORA</span>
+</div>
+<!-- Desktop Nav Items -->
+<nav class="flex gap-6 items-center">
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 transition-colors px-3 py-2 rounded-md font-label-caps text-label-caps" href="#">Home</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 transition-colors px-3 py-2 rounded-md font-label-caps text-label-caps" href="#">Markets</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 transition-colors px-3 py-2 rounded-md font-label-caps text-label-caps" href="#">Trade</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 transition-colors px-3 py-2 rounded-md font-label-caps text-label-caps" href="#">Wallet</a>
+<a class="text-primary dark:text-primary px-3 py-2 rounded-md font-label-caps text-label-caps border-b-2 border-primary" href="#">Profile</a>
+</nav>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</header>
+<!-- Mobile Header -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-padding h-16 bg-surface/60 dark:bg-surface/60 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm md:hidden">
+<span class="font-display-lg text-headline-lg-mobile tracking-tighter text-primary dark:text-primary">NEXORA</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</header>
+<main class="flex-1 w-full max-w-[1200px] mx-auto px-container-padding py-stack-lg md:mt-8">
+<!-- Profile Header -->
+<section class="flex flex-col md:flex-row items-center md:items-start gap-6 mb-stack-lg">
+<div class="relative">
+<div class="w-24 h-24 md:w-32 md:h-32 rounded-full border-2 border-surface-variant overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+<img class="w-full h-full object-cover" data-alt="A highly detailed portrait of a sophisticated digital persona. A silhouette glowing with subtle neon purple and blue energy against a deep black void. The image should feel like a premium, high-tech security avatar, exuding precision, minimalism, and luxury. The lighting is dramatic, emphasizing the sleek, modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBrXzCElozzl8CmYLj3mydDeeC3ZK8IK8CkUtAs9LjKddU12YpyLU1r4jkKlQf80o-25C5UTBJ-ZifJ9dia5nlcR2XXSQOMxNn7VvVbl9I3aLSjRLdLjygL-vR79a0jwaEFAgMCmjVyYTSp-de9xKo6U3UTL6fZAAOMT66GK8KwI023Q2Ue1EuDtaqzlNoHT_b-7RGl1YPM4EhFj3AOvPcOySM5WW-00AVFHqPsyn4KGGuChG8TyvT"/>
+</div>
+<button class="absolute bottom-0 right-0 w-8 h-8 bg-surface-container-high rounded-full flex items-center justify-center border border-outline-variant hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-on-surface text-[16px]">edit</span>
+</button>
+</div>
+<div class="text-center md:text-left flex-1">
+<div class="flex items-center justify-center md:justify-start gap-2 mb-2">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Alex Morgan</h1>
+<div class="flex items-center gap-1 bg-secondary-container/20 px-2 py-1 rounded-full border border-secondary/20">
+<span class="material-symbols-outlined text-secondary text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-caps text-label-caps text-secondary">Verified</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md">alex.morgan@nexora.io</p>
+<p class="text-outline font-data-tabular text-data-tabular mt-1">ID: NX-8492-771</p>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-2 bg-primary-container text-on-primary-container font-label-caps text-label-caps rounded-lg hover:bg-primary transition-colors shadow-[0_10px_30px_rgba(128,131,255,0.2)]">Edit Profile</button>
+</div>
+</section>
+<!-- Main Content Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Left Column -->
+<div class="md:col-span-8 flex flex-col gap-stack-md">
+<!-- Security Section -->
+<section class="glass-card rounded-xl p-container-padding">
+<div class="flex justify-between items-center mb-stack-sm">
+<h2 class="font-headline-lg-mobile text-[20px] text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">security</span>
+                            Security
+                        </h2>
+<div class="flex items-center gap-1 bg-secondary-container/10 px-3 py-1 rounded-full border border-secondary/20">
+<span class="material-symbols-outlined text-secondary text-[14px]">shield_locked</span>
+<span class="font-label-caps text-label-caps text-secondary">Account Protected</span>
+</div>
+</div>
+<div class="flex flex-col gap-4 mt-stack-md">
+<!-- 2FA Toggle -->
+<div class="flex justify-between items-center p-4 bg-surface-container rounded-lg border border-outline-variant/50">
+<div>
+<h3 class="font-body-md text-on-surface font-semibold">Two-Factor Authentication (2FA)</h3>
+<p class="text-outline text-[14px] mt-1">Require a verification code on login.</p>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 transition-transform duration-200 checked:translate-x-full checked:border-secondary border-outline-variant/50" id="toggle-2fa" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-secondary-container cursor-pointer" for="toggle-2fa"></label>
+</div>
+</div>
+<!-- Biometrics Toggle -->
+<div class="flex justify-between items-center p-4 bg-surface-container rounded-lg border border-outline-variant/50">
+<div>
+<h3 class="font-body-md text-on-surface font-semibold">Biometric Login</h3>
+<p class="text-outline text-[14px] mt-1">Use FaceID or Fingerprint to authenticate.</p>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 transition-transform duration-200 checked:translate-x-full checked:border-secondary border-outline-variant/50" id="toggle-bio" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-secondary-container cursor-pointer" for="toggle-bio"></label>
+</div>
+</div>
+<button class="w-full py-3 bg-surface-container-high hover:bg-surface-variant transition-colors rounded-lg border border-outline-variant/50 text-on-surface font-label-caps text-label-caps mt-2 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">password</span>
+                            Change Password
+                        </button>
+</div>
+</section>
+<!-- Personal Information Section -->
+<section class="glass-card rounded-xl p-container-padding">
+<h2 class="font-headline-lg-mobile text-[20px] text-on-surface mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">person_outline</span>
+                        Personal Information
+                    </h2>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="glowing-input bg-surface-container rounded-lg border border-outline-variant/50 p-3 transition-all">
+<label class="font-label-caps text-label-caps text-outline block mb-1">First Name</label>
+<input class="w-full bg-transparent border-none text-on-surface font-body-md focus:ring-0 p-0" type="text" value="Alex"/>
+</div>
+<div class="glowing-input bg-surface-container rounded-lg border border-outline-variant/50 p-3 transition-all">
+<label class="font-label-caps text-label-caps text-outline block mb-1">Last Name</label>
+<input class="w-full bg-transparent border-none text-on-surface font-body-md focus:ring-0 p-0" type="text" value="Morgan"/>
+</div>
+<div class="glowing-input bg-surface-container rounded-lg border border-outline-variant/50 p-3 transition-all md:col-span-2">
+<label class="font-label-caps text-label-caps text-outline block mb-1">Email Address</label>
+<input class="w-full bg-transparent border-none text-on-surface font-body-md focus:ring-0 p-0 text-outline cursor-not-allowed" readonly="" type="email" value="alex.morgan@nexora.io"/>
+</div>
+<div class="glowing-input bg-surface-container rounded-lg border border-outline-variant/50 p-3 transition-all md:col-span-2">
+<label class="font-label-caps text-label-caps text-outline block mb-1">Phone Number</label>
+<input class="w-full bg-transparent border-none text-on-surface font-body-md focus:ring-0 p-0" type="tel" value="+1 (555) 019-2837"/>
+</div>
+</form>
+</section>
+</div>
+<!-- Right Column -->
+<div class="md:col-span-4 flex flex-col gap-stack-md">
+<!-- Payment Methods -->
+<section class="glass-card rounded-xl p-container-padding">
+<h2 class="font-headline-lg-mobile text-[18px] text-on-surface mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">credit_card</span>
+                        Payment Methods
+                    </h2>
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between p-3 bg-surface-container rounded-lg border border-outline-variant/50">
+<div class="flex items-center gap-3">
+<div class="w-10 h-6 bg-surface-bright rounded flex items-center justify-center">
+<span class="text-xs font-bold text-white">VISA</span>
+</div>
+<div>
+<p class="font-data-tabular text-data-tabular text-on-surface">•••• 4242</p>
+<p class="text-[10px] text-outline uppercase tracking-wider">Default</p>
+</div>
+</div>
+<button class="text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<button class="w-full py-3 border border-dashed border-outline-variant rounded-lg text-outline hover:text-on-surface hover:border-outline transition-colors font-label-caps text-label-caps flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                            Add Payment Method
+                        </button>
+</div>
+</section>
+<!-- Preferences & General -->
+<section class="glass-card rounded-xl p-0 overflow-hidden">
+<ul class="flex flex-col">
+<li>
+<a class="flex items-center justify-between p-4 hover:bg-surface-variant/30 transition-colors border-b border-outline-variant/20" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">notifications_active</span>
+<span class="font-body-md text-on-surface">Notifications</span>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between p-4 hover:bg-surface-variant/30 transition-colors border-b border-outline-variant/20" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">tune</span>
+<span class="font-body-md text-on-surface">Preferences</span>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between p-4 hover:bg-surface-variant/30 transition-colors border-b border-outline-variant/20" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">help_outline</span>
+<span class="font-body-md text-on-surface">Help Center</span>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between p-4 hover:bg-surface-variant/30 transition-colors border-b border-outline-variant/20" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">gavel</span>
+<span class="font-body-md text-on-surface">Legal</span>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between p-4 hover:bg-error-container/20 transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error group-hover:text-error-container">logout</span>
+<span class="font-body-md text-error group-hover:text-error-container">Log Out</span>
+</div>
+</a>
+</li>
+</ul>
+</section>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface-container-low/80 dark:bg-surface-container-low/80 backdrop-blur-2xl rounded-t-xl border-t border-outline-variant/20 shadow-[0_-10px_40px_rgba(0,0,0,0.4)] md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-all active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-all active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-label-caps text-label-caps mt-1">Markets</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-all active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">swap_calls</span>
+<span class="font-label-caps text-label-caps mt-1">Trade</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-all active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-caps text-label-caps mt-1">Wallet</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary-container text-on-secondary-container dark:text-on-secondary-container rounded-full px-4 py-1 hover:text-secondary transition-all active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-caps text-label-caps mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

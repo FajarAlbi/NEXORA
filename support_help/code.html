@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NEXORA - Support &amp; Help</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#002113",
+                        "outline": "#908fa0",
+                        "tertiary-container": "#ff5451",
+                        "primary": "#c0c1ff",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "on-secondary": "#003824",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "surface-container-low": "#131b2e",
+                        "on-surface": "#dae2fd",
+                        "on-tertiary": "#68000a",
+                        "surface-container-high": "#222a3d",
+                        "surface-variant": "#2d3449",
+                        "on-tertiary-container": "#5c0008",
+                        "secondary-container": "#00a572",
+                        "primary-fixed": "#e1e0ff",
+                        "tertiary": "#ffb3ad",
+                        "surface-container": "#171f33",
+                        "surface-container-highest": "#2d3449",
+                        "primary-container": "#8083ff",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#4edea3",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed": "#410004",
+                        "on-primary-fixed": "#07006c",
+                        "on-secondary-container": "#00311f",
+                        "on-background": "#dae2fd",
+                        "surface-dim": "#0b1326",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "inverse-on-surface": "#283044",
+                        "outline-variant": "#464554",
+                        "surface-container-lowest": "#060e20",
+                        "tertiary-fixed": "#ffdad7",
+                        "on-secondary-fixed-variant": "#005236",
+                        "inverse-surface": "#dae2fd",
+                        "surface": "#0b1326",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-primary": "#1000a9",
+                        "on-error": "#690005",
+                        "surface-tint": "#c0c1ff",
+                        "surface-bright": "#31394d",
+                        "background": "#0b1326",
+                        "secondary": "#4edea3",
+                        "inverse-primary": "#494bd6",
+                        "on-primary-container": "#0d0096",
+                        "on-surface-variant": "#c7c4d7",
+                        "error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "stack-sm": "8px",
+                        "container-padding": "24px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-caps": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "data-tabular": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "data-tabular": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #020617; /* Base Layer */
+            color: #dae2fd;
+        }
+        .surface-card {
+            background-color: #0F172A; /* Surface Layer */
+            border: 1px solid #334155;
+            background-image: linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
+        }
+        .glass-overlay {
+            background-color: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+        }
+        .input-glow:focus-within {
+            border-color: #c0c1ff;
+            box-shadow: 0 0 8px rgba(192, 193, 255, 0.3);
+        }
+        .soft-shadow {
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-24 md:pb-0 pt-16 font-body-md text-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-padding h-16 bg-surface/60 dark:bg-surface/60 backdrop-blur-xl shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A macro shot of a sleek, dark metallic user avatar icon with subtle glowing cyan edges, set against a deep obsidian background in a high-tech corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOi5c184iadTPuhrP6X9Jt0BeXPoC6ZUolyanKWVFM3YNviIO0Voyvr3FsO6IyM8dyz5Wwp6bB4eJUWwmj5yyUFRGurkZaEGsv-wQEXMIda-KZHGV4d-tIQzHjjzLKFul8Y7PiuheXj_G-pIzEPtQZLMYdnf7W0oiIirIw11kMIe41peNy2hK0z1ztSOeicHgKd4UPFHPkzm2zxTYZuDegqjjQZCgNbkjtVkW-9x1Osz8ZN4_fTyv0"/>
+</div>
+<h1 class="font-display-lg text-display-lg tracking-tighter text-primary dark:text-primary text-[24px] md:text-[32px] leading-none">NEXORA</h1>
+</div>
+<div class="hidden md:flex gap-8 items-center h-full">
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 transition-colors px-4 py-2 rounded-full h-full flex items-center" href="#">Home</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 transition-colors px-4 py-2 rounded-full h-full flex items-center" href="#">Markets</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 transition-colors px-4 py-2 rounded-full h-full flex items-center" href="#">Trade</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 transition-colors px-4 py-2 rounded-full h-full flex items-center" href="#">Wallet</a>
+<!-- Support is active contextually, but Profile is the closest semantic match if user settings are implied. Let's leave them all inactive as this is a sub-page (Support), but we must render it per instructions unless explicitly suppressed. Wait, Support is a sub-page. Is it a top-level destination? The instructions say: "Automatic Suppression: You MUST exclude the navigation shell if the page intent is: ... Task-Focused: Any sub-page featuring a 'Close' or 'Back' action". Let's assume Support is accessible from a top-level tab (like Profile settings), so we render the nav but highlight Profile. -->
+<a class="font-label-caps text-label-caps text-primary dark:text-primary bg-surface-variant/50 hover:bg-surface-variant/50 transition-colors px-4 py-2 rounded-full h-full flex items-center" href="#">Profile</a>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-variant/50 transition-colors active:scale-95 duration-200 text-on-surface-variant">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="max-w-[1200px] mx-auto px-container-padding py-stack-lg flex flex-col gap-stack-lg">
+<!-- Header Section -->
+<section class="text-center md:text-left flex flex-col gap-stack-sm pt-8">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">How can we help you today?</h2>
+<p class="text-on-surface-variant">Find answers, manage your account, or get in touch with our team.</p>
+</section>
+<!-- Search Bar -->
+<section class="w-full md:w-2/3 mx-auto md:mx-0">
+<div class="input-glow flex items-center gap-3 bg-[#0F172A] border border-[#334155] rounded-xl px-4 py-3 transition-all duration-300">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none outline-none w-full text-on-surface placeholder:text-outline-variant font-body-md focus:ring-0" placeholder="Search for articles, topics, or issues..." type="text"/>
+</div>
+</section>
+<!-- Quick Links / Categories (Bento Grid Style) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<a class="surface-card rounded-xl p-6 flex flex-col gap-4 hover:-translate-y-1 transition-transform duration-300 group cursor-pointer relative overflow-hidden" href="#">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary">security</span>
+</div>
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div class="z-10">
+<h3 class="font-data-tabular text-data-tabular text-on-surface mb-1 group-hover:text-primary transition-colors">Account &amp; Security</h3>
+<p class="text-[14px] text-on-surface-variant leading-relaxed">2FA, password recovery, KYC verification, and login issues.</p>
+</div>
+</a>
+<a class="surface-card rounded-xl p-6 flex flex-col gap-4 hover:-translate-y-1 transition-transform duration-300 group cursor-pointer relative overflow-hidden" href="#">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-secondary">candlestick_chart</span>
+</div>
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">candlestick_chart</span>
+</div>
+<div class="z-10">
+<h3 class="font-data-tabular text-data-tabular text-on-surface mb-1 group-hover:text-secondary transition-colors">Trading &amp; Markets</h3>
+<p class="text-[14px] text-on-surface-variant leading-relaxed">Order types, fees, market data, and execution delays.</p>
+</div>
+</a>
+<a class="surface-card rounded-xl p-6 flex flex-col gap-4 hover:-translate-y-1 transition-transform duration-300 group cursor-pointer relative overflow-hidden" href="#">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary">account_balance_wallet</span>
+</div>
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+</div>
+<div class="z-10">
+<h3 class="font-data-tabular text-data-tabular text-on-surface mb-1 group-hover:text-primary transition-colors">Wallet &amp; Deposits</h3>
+<p class="text-[14px] text-on-surface-variant leading-relaxed">Fiat funding, crypto withdrawals, network delays, and balances.</p>
+</div>
+</a>
+</section>
+<!-- Direct Support Actions -->
+<section class="mt-8 flex flex-col gap-stack-md">
+<h3 class="font-data-tabular text-data-tabular text-on-surface-variant uppercase tracking-widest text-[12px]">Direct Support</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<button class="surface-card rounded-xl p-4 flex items-center justify-between hover:bg-surface-bright/50 transition-colors border border-[#334155] soft-shadow group">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-fixed">chat</span>
+</div>
+<div class="text-left">
+<div class="font-data-tabular text-data-tabular text-on-surface">Live Chat</div>
+<div class="text-[12px] text-on-surface-variant">Typically replies in minutes</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+<button class="surface-card rounded-xl p-4 flex items-center justify-between hover:bg-surface-bright/50 transition-colors border border-[#334155] group">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full border border-outline flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface">mail</span>
+</div>
+<div class="text-left">
+<div class="font-data-tabular text-data-tabular text-on-surface">Email Support</div>
+<div class="text-[12px] text-on-surface-variant">Typically replies in 24h</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-on-surface transition-colors">chevron_right</span>
+</button>
+<button class="surface-card rounded-xl p-4 flex items-center justify-between hover:bg-surface-bright/50 transition-colors border border-[#334155] group">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full border border-outline flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface">call</span>
+</div>
+<div class="text-left">
+<div class="font-data-tabular text-data-tabular text-on-surface">Call Us</div>
+<div class="text-[12px] text-on-surface-variant">Premium users only</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-on-surface transition-colors">chevron_right</span>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface-container-low/80 dark:bg-surface-container-low/80 backdrop-blur-2xl rounded-t-xl shadow-[0_-10px_40px_rgba(0,0,0,0.4)] border-t border-outline-variant/20">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-all active:scale-90 duration-300 ease-out group" href="#">
+<span class="material-symbols-outlined group-hover:animate-pulse" style="font-variation-settings: 'FILL' 0;">home</span>
+<span class="font-label-caps text-label-caps mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-all active:scale-90 duration-300 ease-out group" href="#">
+<span class="material-symbols-outlined group-hover:animate-pulse" style="font-variation-settings: 'FILL' 0;">monitoring</span>
+<span class="font-label-caps text-label-caps mt-1">Markets</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-all active:scale-90 duration-300 ease-out group" href="#">
+<span class="material-symbols-outlined group-hover:animate-pulse" style="font-variation-settings: 'FILL' 0;">swap_calls</span>
+<span class="font-label-caps text-label-caps mt-1">Trade</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:text-secondary transition-all active:scale-90 duration-300 ease-out group" href="#">
+<span class="material-symbols-outlined group-hover:animate-pulse" style="font-variation-settings: 'FILL' 0;">account_balance_wallet</span>
+<span class="font-label-caps text-label-caps mt-1">Wallet</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary-container text-on-secondary-container dark:text-on-secondary-container rounded-full px-4 py-1 hover:text-secondary transition-all active:scale-90 duration-300 ease-out group" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-caps text-label-caps mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

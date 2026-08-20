@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NEXORA - Home Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#003824",
+                        "on-secondary-fixed-variant": "#005236",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "on-primary-fixed": "#07006c",
+                        "surface-tint": "#c0c1ff",
+                        "tertiary-container": "#ff5451",
+                        "tertiary-fixed": "#ffdad7",
+                        "on-surface-variant": "#c7c4d7",
+                        "outline-variant": "#464554",
+                        "surface-container-high": "#222a3d",
+                        "outline": "#908fa0",
+                        "background": "#0b1326",
+                        "on-surface": "#dae2fd",
+                        "tertiary": "#ffb3ad",
+                        "on-primary": "#1000a9",
+                        "inverse-on-surface": "#283044",
+                        "surface-container-low": "#131b2e",
+                        "surface-dim": "#0b1326",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-secondary-fixed": "#002113",
+                        "on-error": "#690005",
+                        "surface": "#0b1326",
+                        "inverse-primary": "#494bd6",
+                        "surface-variant": "#2d3449",
+                        "on-tertiary": "#68000a",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#dae2fd",
+                        "on-secondary-container": "#00311f",
+                        "on-tertiary-fixed": "#410004",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "surface-container": "#171f33",
+                        "secondary-container": "#00a572",
+                        "surface-container-highest": "#2d3449",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "primary": "#6366f1", /* Updated primary accent */
+                        "primary-fixed-dim": "#c0c1ff",
+                        "on-primary-container": "#0d0096",
+                        "inverse-surface": "#dae2fd",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-tertiary-container": "#5c0008",
+                        "secondary": "#10b981", /* Updated secondary accent for profit */
+                        "error": "#ef4444", /* Updated error accent for loss */
+                        "surface-bright": "#31394d",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#e1e0ff",
+                        "primary-container": "#4f46e5",
+                        "surface-container-lowest": "#060e20"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "stack-lg": "32px",
+                        "stack-md": "16px",
+                        "container-padding": "24px",
+                        "stack-sm": "8px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "data-tabular": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "data-tabular": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        :root {
+            --color-bg: #0b1326;
+            --color-primary: #6366f1;
+            --color-profit: #10b981;
+            --color-loss: #ef4444;
+            --glass-bg: linear-gradient(180deg, rgba(30, 41, 59, 0.4) 0%, rgba(15, 23, 42, 0.4) 100%);
+            --glass-border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-balance {
+            filter: blur(8px);
+            user-select: none;
+            transition: filter 0.3s ease;
+        }
+        .hide-balance.revealed {
+            filter: blur(0px);
+        }
+        
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: var(--glass-border);
+        }
+        
+        /* Glowing Chart Line Simulation */
+        .glow-line {
+            filter: drop-shadow(0 0 4px rgba(99, 102, 241, 0.8));
+        }
+
+        .view-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .view-section.active {
+            display: block;
+            opacity: 1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col font-body-md overflow-x-hidden selection:bg-primary-container selection:text-white pb-24 md:pb-0">
+<!-- Demo Indicator -->
+<div class="fixed top-0 left-0 w-full bg-primary text-white text-center py-1 text-xs font-semibold z-[100] tracking-widest uppercase">
+    Demo Environment
+</div>
+<!-- TopAppBar (Web) -->
+<header class="hidden md:flex fixed top-6 left-0 w-full z-50 justify-between items-center px-container-padding h-16 bg-surface/60 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" id="webUserProfileImg" src=""/>
+</div>
+<span class="font-display-lg text-display-lg tracking-tighter text-primary">NEXORA</span>
+</div>
+<nav class="flex items-center gap-8">
+<a class="font-label-caps text-label-caps text-primary hover:bg-surface-variant/50 transition-colors px-3 py-2 rounded-lg" data-view="home" href="#">Home</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-variant/50 transition-colors px-3 py-2 rounded-lg" data-view="markets" href="#">Markets</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-variant/50 transition-colors px-3 py-2 rounded-lg" data-view="trade" href="#">Trade</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-variant/50 transition-colors px-3 py-2 rounded-lg" data-view="wallet" href="#">Wallet</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-variant/50 transition-colors px-3 py-2 rounded-lg" data-view="profile" href="#">Profile</a>
+</nav>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-colors text-primary active:scale-95 duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<!-- TopAppBar (Mobile Alternative - Just Greeting for Dashboard) -->
+<div class="md:hidden flex justify-between items-center px-container-padding pt-stack-md pb-stack-sm mt-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" id="mobileUserProfileImg" src=""/>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase" id="greetingText">Good evening</p>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface" id="userName">User</h1>
+</div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container hover:bg-surface-variant transition-colors text-on-surface">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+<main class="flex-1 w-full max-w-[1200px] mx-auto px-container-padding md:pt-32 md:px-8">
+<!-- HOME VIEW -->
+<div class="view-section active space-y-stack-lg" id="view-home">
+<!-- Hero: Balance & Chart Card -->
+<section class="glass-panel rounded-xl p-6 relative overflow-hidden group shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
+<!-- Subtle ambient glow behind card -->
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex justify-between items-start mb-8 relative z-10">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Total Balance</span>
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center" id="toggleBalanceBtn">
+<span class="material-symbols-outlined text-[16px]" id="visibilityIcon">visibility_off</span>
+</button>
+</div>
+<div class="flex items-baseline gap-3">
+<h2 class="font-display-lg text-display-lg text-on-surface md:text-[56px] md:leading-[64px]" id="balanceAmount">$0.00</h2>
+</div>
+<div class="mt-2 flex items-center gap-2">
+<div class="flex items-center gap-1 text-secondary bg-secondary/10 px-2 py-1 rounded-md" id="balanceChangeContainer">
+<span class="material-symbols-outlined text-[14px]" id="balanceTrendIcon">trending_up</span>
+<span class="font-data-tabular text-data-tabular" id="balanceChangeText">+$0.00 (0.00%)</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Today</span>
+</div>
+</div>
+</div>
+<!-- Chart Area -->
+<div class="w-full h-48 relative mt-4">
+<!-- Decorative grid lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-20">
+<div class="border-t border-outline-variant border-dashed w-full"></div>
+<div class="border-t border-outline-variant border-dashed w-full"></div>
+<div class="border-t border-outline-variant border-dashed w-full"></div>
+<div class="border-t border-outline-variant border-dashed w-full"></div>
+</div>
+<!-- SVG Chart Placeholder -->
+<svg class="w-full h-full preserve-3d" preserveaspectratio="none" viewbox="0 0 1000 200">
+<defs>
+<lineargradient id="chartGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#6366f1" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#6366f1" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,200 L0,150 Q50,140 100,160 T200,130 T300,100 T400,120 T500,80 T600,60 T700,90 T800,40 T900,50 T1000,20 L1000,200 Z" fill="url(#chartGradient)"></path>
+<path class="glow-line" d="M0,150 Q50,140 100,160 T200,130 T300,100 T400,120 T500,80 T600,60 T700,90 T800,40 T900,50 T1000,20" fill="none" stroke="#6366f1" stroke-width="3"></path>
+<!-- Interactive dot simulator -->
+<circle class="glow-line" cx="800" cy="40" fill="#0b1326" r="5" stroke="#6366f1" stroke-width="2"></circle>
+<!-- Tooltip simulator -->
+<rect fill="#171f33" height="24" rx="4" stroke="#464554" stroke-width="1" width="100" x="750" y="5"></rect>
+<text fill="#dae2fd" font-family="JetBrains Mono" font-size="12" font-weight="500" id="chartTooltipText" text-anchor="middle" x="800" y="21">$23,980</text>
+</svg>
+</div>
+</section>
+<!-- Quick Actions (Fluid Grid) -->
+<section class="grid grid-cols-4 gap-4">
+<button class="flex flex-col items-center gap-3 group">
+<div class="w-14 h-14 rounded-2xl bg-primary text-white flex items-center justify-center shadow-[0_10px_20px_rgba(99,102,241,0.2)] group-hover:scale-105 group-active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-[24px]">add</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface">Add Money</span>
+</button>
+<button class="flex flex-col items-center gap-3 group">
+<div class="w-14 h-14 rounded-2xl bg-surface-container border border-outline-variant/50 text-on-surface flex items-center justify-center group-hover:bg-surface-variant transition-colors group-hover:scale-105 group-active:scale-95 duration-200">
+<span class="material-symbols-outlined text-[24px]">arrow_upward</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface">Send</span>
+</button>
+<button class="flex flex-col items-center gap-3 group">
+<div class="w-14 h-14 rounded-2xl bg-surface-container border border-outline-variant/50 text-on-surface flex items-center justify-center group-hover:bg-surface-variant transition-colors group-hover:scale-105 group-active:scale-95 duration-200">
+<span class="material-symbols-outlined text-[24px]">arrow_downward</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface">Receive</span>
+</button>
+<button class="flex flex-col items-center gap-3 group">
+<div class="w-14 h-14 rounded-2xl bg-surface-container border border-outline-variant/50 text-on-surface flex items-center justify-center group-hover:bg-surface-variant transition-colors group-hover:scale-105 group-active:scale-95 duration-200">
+<span class="material-symbols-outlined text-[24px]">sync_alt</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface">Transfer</span>
+</button>
+</section>
+<!-- Markets Watchlist -->
+<section class="mb-8">
+<div class="flex justify-between items-end mb-4">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Watchlist</h3>
+<a class="font-label-caps text-label-caps text-primary hover:text-primary-container transition-colors uppercase" data-view="markets" href="#">See All</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="watchlistContainer">
+<!-- Populated by JS -->
+</div>
+</section>
+</div>
+<!-- PLACEHOLDER VIEWS -->
+<div class="view-section py-20 text-center" id="view-markets">
+<h2 class="text-2xl text-on-surface font-display-lg">Markets View</h2>
+<p class="text-on-surface-variant mt-2">Content coming soon.</p>
+</div>
+<div class="view-section py-20 text-center" id="view-trade">
+<h2 class="text-2xl text-on-surface font-display-lg">Trade View</h2>
+<p class="text-on-surface-variant mt-2">Content coming soon.</p>
+</div>
+<div class="view-section py-20 text-center" id="view-wallet">
+<h2 class="text-2xl text-on-surface font-display-lg">Wallet View</h2>
+<p class="text-on-surface-variant mt-2">Content coming soon.</p>
+</div>
+<div class="view-section py-20 text-center" id="view-profile">
+<h2 class="text-2xl text-on-surface font-display-lg">Profile View</h2>
+<p class="text-on-surface-variant mt-2">Content coming soon.</p>
+</div>
+<!-- Bottom padding for mobile nav -->
+<div class="h-8 md:h-0 w-full"></div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface-container-low/80 dark:bg-surface-container-low/80 backdrop-blur-2xl rounded-t-xl border-t border-outline-variant/20 shadow-[0_-10px_40px_rgba(0,0,0,0.4)]" id="bottomNav">
+<!-- Nav items populated/managed by JS -->
+<a class="nav-item flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-90 duration-300 ease-out group" data-target="home" href="#">
+<span class="material-symbols-outlined icon-fill mb-1">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="nav-item flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-secondary transition-all active:scale-90 duration-300 ease-out" data-target="markets" href="#">
+<span class="material-symbols-outlined mb-1">monitoring</span>
+<span class="font-label-caps text-label-caps">Markets</span>
+</a>
+<a class="nav-item flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-secondary transition-all active:scale-90 duration-300 ease-out" data-target="trade" href="#">
+<span class="material-symbols-outlined mb-1">swap_calls</span>
+<span class="font-label-caps text-label-caps">Trade</span>
+</a>
+<a class="nav-item flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-secondary transition-all active:scale-90 duration-300 ease-out" data-target="wallet" href="#">
+<span class="material-symbols-outlined mb-1">account_balance_wallet</span>
+<span class="font-label-caps text-label-caps">Wallet</span>
+</a>
+<a class="nav-item flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-secondary transition-all active:scale-90 duration-300 ease-out" data-target="profile" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</a>
+</nav>
+<script id="demo-data">
+    const demoData = {
+        user: {
+            firstName: "Alex",
+            lastName: "Chen",
+            profileImg: "https://lh3.googleusercontent.com/aida-public/AB6AXuA2V1ACcIrxhNkvkvIQs4NWWprXMHIuUbe50vF2_h3_lVjzFMyTDWbEXkix0ZXJHS-NjRPuTKYXXOO4dDrePYlGNbnNVNUac8bBDBY44UE_P89rVudWOpeIveekMotpus8LjxowtZhNjcrl8xLbxgpbGDXb4USDnTPdG7SC-7Q4kLYAch3nBFTwYYECx1KYFSb-3Rbv0rQO4oNT4KtU-zUl34qEO8lk2daQyPvege6DhE5M7LpC1yB3",
+            balance: 24850.72,
+            balanceChange: 1248.35,
+            balanceChangePct: 5.28,
+            isPositive: true
+        },
+        watchlist: [
+            {
+                id: 'btc',
+                name: 'Bitcoin',
+                symbol: 'BTC/USD',
+                price: 112480.24,
+                change: 4.82,
+                isPositive: true,
+                icon: 'currency_bitcoin',
+                color: '#F7931A'
+            },
+            {
+                id: 'eth',
+                name: 'Ethereum',
+                symbol: 'ETH/USD',
+                price: 4120.15,
+                change: -1.20,
+                isPositive: false,
+                icon: 'diamond',
+                color: '#627EEA'
+            }
+        ]
+    };
+</script>
+<script id="navigation">
+    const Navigation = {
+        init() {
+            this.navItems = document.querySelectorAll('.nav-item, [data-view]');
+            this.views = document.querySelectorAll('.view-section');
+            
+            this.navItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = item.dataset.target || item.dataset.view;
+                    if(target) this.switchView(target);
+                });
+            });
+        },
+        
+        switchView(targetId) {
+            // Hide all views
+            this.views.forEach(view => {
+                view.classList.remove('active');
+            });
+            
+            // Show target view
+            const targetView = document.getElementById(`view-${targetId}`);
+            if(targetView) {
+                targetView.classList.add('active');
+            }
+            
+            // Update Mobile Nav styling
+            document.querySelectorAll('#bottomNav .nav-item').forEach(nav => {
+                if(nav.dataset.target === targetId) {
+                    nav.classList.add('bg-secondary-container', 'text-on-secondary-container');
+                    nav.classList.remove('text-on-surface-variant', 'opacity-70');
+                    const icon = nav.querySelector('.material-symbols-outlined');
+                    if(icon) icon.classList.add('icon-fill');
+                } else {
+                    nav.classList.remove('bg-secondary-container', 'text-on-secondary-container');
+                    nav.classList.add('text-on-surface-variant', 'opacity-70');
+                    const icon = nav.querySelector('.material-symbols-outlined');
+                    if(icon) icon.classList.remove('icon-fill');
+                }
+            });
+        }
+    };
+</script>
+<script id="app">
+    const App = {
+        formatCurrency(num) {
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(num);
+        },
+        
+        init() {
+            this.populateUser();
+            this.populateWatchlist();
+            this.setupBalanceToggle();
+            Navigation.init();
+        },
+        
+        populateUser() {
+            document.getElementById('userName').textContent = demoData.user.firstName;
+            document.getElementById('webUserProfileImg').src = demoData.user.profileImg;
+            document.getElementById('mobileUserProfileImg').src = demoData.user.profileImg;
+            
+            document.getElementById('balanceAmount').textContent = this.formatCurrency(demoData.user.balance);
+            
+            const changeText = `${demoData.user.isPositive ? '+' : '-'}${this.formatCurrency(Math.abs(demoData.user.balanceChange))} (${Math.abs(demoData.user.balanceChangePct)}%)`;
+            document.getElementById('balanceChangeText').textContent = changeText;
+            
+            const changeContainer = document.getElementById('balanceChangeContainer');
+            const trendIcon = document.getElementById('balanceTrendIcon');
+            
+            if(demoData.user.isPositive) {
+                changeContainer.className = 'flex items-center gap-1 text-secondary bg-secondary/10 px-2 py-1 rounded-md';
+                trendIcon.textContent = 'trending_up';
+            } else {
+                changeContainer.className = 'flex items-center gap-1 text-error bg-error/10 px-2 py-1 rounded-md';
+                trendIcon.textContent = 'trending_down';
+            }
+        },
+        
+        populateWatchlist() {
+            const container = document.getElementById('watchlistContainer');
+            container.innerHTML = '';
+            
+            demoData.watchlist.forEach(asset => {
+                const isPos = asset.isPositive;
+                const changeClass = isPos ? 'text-secondary bg-secondary/10' : 'text-error bg-error/10';
+                const changeSign = isPos ? '+' : '';
+                const strokeColor = isPos ? '#10b981' : '#ef4444';
+                
+                const card = `
+                <div class="glass-panel rounded-xl p-4 flex items-center justify-between hover:bg-surface-variant/30 transition-colors cursor-pointer group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center border" style="background-color: ${asset.color}33; border-color: ${asset.color}4D;">
+                            <span class="material-symbols-outlined" style="color: ${asset.color}">${asset.icon}</span>
+                        </div>
+                        <div>
+                            <h4 class="font-body-md text-on-surface font-semibold">${asset.name}</h4>
+                            <span class="font-label-caps text-label-caps text-on-surface-variant uppercase">${asset.symbol}</span>
+                        </div>
+                    </div>
+                    <div class="w-24 h-8 hidden sm:block">
+                        <svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 30">
+                            <path class="glow-line" d="M0,${isPos?20:10} Q10,${isPos?25:15} 20,${isPos?15:20} T40,${isPos?20:15} T60,${isPos?10:25} T80,${isPos?5:20} T100,${isPos?2:28}" fill="none" stroke="${strokeColor}" stroke-width="2" style="filter: drop-shadow(0 0 2px ${strokeColor}80);"></path>
+                        </svg>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-data-tabular text-data-tabular text-on-surface mb-1">${this.formatCurrency(asset.price)}</p>
+                        <p class="font-label-caps text-label-caps inline-block px-2 py-0.5 rounded ${changeClass}">${changeSign}${asset.change}%</p>
+                    </div>
+                </div>
+                `;
+                container.insertAdjacentHTML('beforeend', card);
+            });
+        },
+        
+        setupBalanceToggle() {
+            const btn = document.getElementById('toggleBalanceBtn');
+            const amount = document.getElementById('balanceAmount');
+            const icon = document.getElementById('visibilityIcon');
+            let isHidden = false;
+
+            btn.addEventListener('click', () => {
+                isHidden = !isHidden;
+                if (isHidden) {
+                    amount.classList.add('hide-balance');
+                    amount.classList.remove('revealed');
+                    icon.textContent = 'visibility';
+                } else {
+                    amount.classList.remove('hide-balance');
+                    amount.classList.add('revealed');
+                    icon.textContent = 'visibility_off';
+                }
+            });
+        }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        App.init();
+    });
+</script>
+</body></html>
